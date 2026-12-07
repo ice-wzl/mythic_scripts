@@ -1,0 +1,85 @@
+name: "Apollo Load Commands"
+description: "Load the selected Apollo commands and register Rubeus and SharpView Forge commands"
+trigger: manual
+run_as: self
+
+steps:
+  - name: "load Apollo commands"
+    description: "Load all requested Apollo native commands in one task"
+    depends_on: []
+    inputs:
+      CALLBACK_ID: env.display_id
+    action: task_create
+    action_data:
+      callback_display_id: CALLBACK_ID
+      command_name: load
+      payload_type: apollo
+      params_dictionary:
+        Commands:
+          - sleep
+          - ps
+          - cd
+          - ls
+          - netstat
+          - reg_query
+          - cat
+          - cp
+          - execute_assembly
+          - getprivs
+          - ifconfig
+          - inject
+          - jobs
+          - jobkill
+          - kill
+          - link
+          - make_token
+          - mimikatz
+          - mv
+          - mkdir
+          - net_localgroup
+          - net_shares
+          - powershell
+          - powershell_import
+          - ppid
+          - pth
+          - pwd
+          - register_assembly
+          - rev2self
+          - run
+          - rm
+          - screenshot
+          - screenshot_inject
+          - spawn
+          - spawnto_x64
+          - spawnto_x86
+          - whoami
+          - inline_assembly
+          - socks
+
+  - name: "register forge_net_Rubeus"
+    depends_on: []
+    inputs:
+      CALLBACK_ID: env.display_id
+    action: task_create
+    action_data:
+      callback_display_id: CALLBACK_ID
+      command_name: forge_register
+      payload_type: forge
+      params_dictionary:
+        collectionName: SharpCollection
+        commandName: Rubeus
+        remove: false
+
+  - name: "register forge_net_SharpView"
+    depends_on: []
+    inputs:
+      CALLBACK_ID: env.display_id
+    action: task_create
+    action_data:
+      callback_display_id: CALLBACK_ID
+      command_name: forge_register
+      payload_type: forge
+      params_dictionary:
+        collectionName: SharpCollection
+        commandName: SharpView
+        remove: false
