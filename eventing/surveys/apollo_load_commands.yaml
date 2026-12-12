@@ -55,6 +55,7 @@ steps:
           - whoami
           - inline_assembly
           - socks
+          - execute_coff
 
   - name: "register forge_net_Rubeus"
     depends_on: []
